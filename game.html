@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Download</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0b0e;
+      --bg-surface: #13161c;
+      --bg-surface-elevated: #1b2029;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 30%, rgba(59, 130, 246, 0.28), transparent 60%);
+      pointer-events: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    .game-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .game-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .game-title-group h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .game-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      opacity: 0.4;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 24px;
+    }
+
+    .description {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    /* Specs Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .spec-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .spec-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Download Button */
+    .download-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 24px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 10px 28px var(--accent-glow);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.48);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    .download-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Status Toast */
+    .status-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      min-height: 18px;
+    }
+
+    /* Install Steps */
+    .install-guide {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .install-guide h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0.65;
+      text-align: center;
+    }
+
+    @media (max-width: 420px) {
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .game-title-group h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <div class="hero-banner">
+      <span class="badge">Verified Build</span>
+      <div class="game-identity">
+        <div class="game-icon" id="gameIcon">G</div>
+        <div class="game-title-group">
+          <h1 id="gameTitle">Game Title</h1>
+          <div class="game-meta">
+            <span id="gameDev">Studio Name</span>
+            <span class="dot">•</span>
+            <span id="gameGenre">Action / Arcade</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <p class="description" id="gameDesc">
+        Official direct download page. Tap the button below to download the latest installation package directly to your device.
+      </p>
+
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-label">Version</div>
+          <div class="spec-value" id="specVersion">v1.0.0</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">File Size</div>
+          <div class="spec-value" id="specSize">-- MB</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Platform</div>
+          <div class="spec-value" id="specPlatform">Android / PC</div>
+        </div>
+      </div>
+
+      <a href="#" id="downloadBtn" class="download-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span id="btnText">Download Now</span>
+      </a>
+
+      <div class="status-note" id="statusNote">Direct &amp; safe download</div>
+
+      <div class="install-guide">
+        <h2>Quick Installation</h2>
+        <ul class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <span>Tap <strong>Download Now</strong> to save the installer file to your device.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>Open the downloaded file from your browser downloads or file manager.</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span>If prompted, allow installation from this source and launch the game.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footerText">© 2026 All Rights Reserved</footer>
+
+  <script>
+    // ==========================================
+    // CONFIGURE YOUR GAME DETAILS & LINK HERE
+    // ==========================================
+    const GAME_CONFIG = {
+      title: "Game Title",
+      iconLetter: "G",
+      developer: "Quarslash",
+      genre: "Game",
+      description: "Official direct download page. Tap the button below to download the latest installation package directly to your device.",
+      version: "v1.0.0",
+      size: "45 MB",
+      platform: "Android APK",
+      downloadUrl: "", // <-- Paste your download link here later
+      footer: "Powered by Quarslash"
+    };
+
+    // Apply config to UI
+    document.title = `${GAME_CONFIG.title} — Download`;
+    document.getElementById("gameTitle").textContent = GAME_CONFIG.title;
+    document.getElementById("gameIcon").textContent = GAME_CONFIG.iconLetter;
+    document.getElementById("gameDev").textContent = GAME_CONFIG.developer;
+    document.getElementById("gameGenre").textContent = GAME_CONFIG.genre;
+    document.getElementById("gameDesc").textContent = GAME_CONFIG.description;
+    document.getElementById("specVersion").textContent = GAME_CONFIG.version;
+    document.getElementById("specSize").textContent = GAME_CONFIG.size;
+    document.getElementById("specPlatform").textContent = GAME_CONFIG.platform;
+    document.getElementById("footerText").textContent = GAME_CONFIG.footer;
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusNote = document.getElementById("statusNote");
+
+    if (GAME_CONFIG.downloadUrl) {
+      downloadBtn.href = GAME_CONFIG.downloadUrl;
+      downloadBtn.setAttribute("download", "");
+    } else {
+      downloadBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        statusNote.style.color = "#f59e0b";
+        statusNote.textContent = "Download link coming soon — paste your URL into GAME_CONFIG.downloadUrl.";
+      });
+    }
+  </script>
+</body>
+</html>
