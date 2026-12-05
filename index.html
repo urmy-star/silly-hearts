@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Download</title>
+  <title>Silly Hearts ♥ — Made Just For You</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0a0b0e;
-      --bg-surface: #13161c;
-      --bg-surface-elevated: #1b2029;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-glow: rgba(59, 130, 246, 0.35);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --success: #10b981;
+      --bg-base: #130b16;
+      --bg-card: #1d1222;
+      --bg-card-soft: #27182e;
+      --pink-primary: #ff5c93;
+      --pink-hot: #ff2e74;
+      --pink-soft: #ffb3cd;
+      --gold: #ffd166;
+      --text-main: #fff5f8;
+      --text-muted: #d1b6c3;
+      --border: rgba(255, 133, 179, 0.22);
     }
 
     * {
@@ -29,244 +29,270 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background-color: var(--bg-base);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
-    }
-
-    .container {
-      width: 100%;
-      max-width: 560px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    /* Hero Banner */
-    .hero-banner {
+      overflow-x: hidden;
       position: relative;
-      height: 180px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      display: flex;
-      align-items: flex-end;
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 92, 147, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.16) 0%, transparent 50%);
+    }
+
+    /* Floating Background Hearts */
+    .hearts-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
     }
 
-    .hero-banner::before {
-      content: "";
+    .floating-heart {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 75% 30%, rgba(59, 130, 246, 0.28), transparent 60%);
-      pointer-events: none;
+      bottom: -30px;
+      color: var(--pink-primary);
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+      user-select: none;
     }
 
-    .badge {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--success);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.32;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
     }
 
-    .badge::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      background: var(--success);
-      border-radius: 50%;
-    }
-
-    .game-identity {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    /* Main Card */
+    .card {
+      position: relative;
       z-index: 1;
-    }
-
-    .game-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: #fff;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .game-title-group h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .game-meta {
-      font-size: 13px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .dot {
-      opacity: 0.4;
-    }
-
-    /* Main Content */
-    .content {
-      padding: 24px;
-    }
-
-    .description {
-      font-size: 14.5px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-    }
-
-    /* Specs Grid */
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .spec-card {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, rgba(35, 20, 42, 0.94) 0%, rgba(23, 14, 28, 0.97) 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 24px 24px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(255, 92, 147, 0.12);
+      backdrop-filter: blur(12px);
       text-align: center;
     }
 
-    .spec-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+    .love-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 92, 147, 0.15);
+      border: 1px solid rgba(255, 92, 147, 0.35);
+      color: var(--pink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
 
-    .spec-value {
-      font-size: 14px;
+    /* Cute App Icon */
+    .app-icon-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+    }
+
+    .app-icon {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff75a0 0%, #ff2e74 55%, #c9184a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      box-shadow:
+        0 14px 30px rgba(255, 46, 116, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.06); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.04); }
+      70% { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 32px;
       font-weight: 700;
-      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #ffffff 20%, #ffb3cd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 360px;
+      margin: 0 auto 20px;
+    }
+
+    /* Info Pills */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 8px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
     }
 
     /* Download Button */
     .download-btn {
       width: 100%;
-      background: var(--accent);
+      background: linear-gradient(135deg, #ff5c93 0%, #ff2e74 100%);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
-      padding: 16px 24px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
+      border-radius: 18px;
+      padding: 17px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      text-decoration: none;
-      box-shadow: 0 10px 28px var(--accent-glow);
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255, 46, 116, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .download-btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.48);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 46, 116, 0.6);
     }
 
     .download-btn:active {
-      transform: translateY(0);
+      transform: scale(0.98);
     }
 
     .download-btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
     }
 
-    /* Status Toast */
-    .status-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-secondary);
+    .download-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--pink-soft);
       min-height: 18px;
     }
 
-    /* Install Steps */
-    .install-guide {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    /* Cute Love Note Box */
+    .note-box {
+      margin-top: 20px;
+      background: rgba(255, 92, 147, 0.08);
+      border: 1px dashed rgba(255, 133, 179, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
     }
 
-    .install-guide h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .steps {
-      list-style: none;
+    .note-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      color: var(--gold);
+      margin-bottom: 4px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 6px;
     }
 
-    .steps li {
+    .note-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Simple Android Install Help */
+    .install-steps {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .install-steps h2 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .step {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
+      font-size: 12.8px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
 
-    .step-num {
+    .step-badge {
       width: 20px;
       height: 20px;
-      border-radius: 6px;
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
+      border-radius: 50%;
+      background: rgba(255, 92, 147, 0.2);
+      color: var(--pink-soft);
       font-size: 11px;
       font-weight: 700;
       display: flex;
@@ -277,136 +303,112 @@
     }
 
     footer {
-      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
       font-size: 12px;
-      color: var(--text-secondary);
-      opacity: 0.65;
-      text-align: center;
-    }
-
-    @media (max-width: 420px) {
-      .specs-grid {
-        grid-template-columns: 1fr;
-      }
-      .game-title-group h1 {
-        font-size: 20px;
-      }
+      color: var(--text-muted);
+      opacity: 0.7;
     }
   </style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="hero-banner">
-      <span class="badge">Verified Build</span>
-      <div class="game-identity">
-        <div class="game-icon" id="gameIcon">G</div>
-        <div class="game-title-group">
-          <h1 id="gameTitle">Game Title</h1>
-          <div class="game-meta">
-            <span id="gameDev">Studio Name</span>
-            <span class="dot">•</span>
-            <span id="gameGenre">Action / Arcade</span>
-          </div>
-        </div>
+  <div class="hearts-canvas" id="heartsCanvas"></div>
+
+  <main class="card">
+    <div class="love-pill">♥ Crafted Exclusively For You</div>
+
+    <div class="app-icon-wrap">
+      <div class="app-icon">💖</div>
+    </div>
+
+    <h1>Silly Hearts</h1>
+    <p class="subtitle">
+      A tiny, silly little game I built just to make you smile. Tap below to install it on your phone!
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Version</div>
+        <div class="stat-val" id="appVersion">v1.0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Size</div>
+        <div class="stat-val" id="appSize">12 MB</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Made For</div>
+        <div class="stat-val">My Star ★</div>
       </div>
     </div>
 
-    <div class="content">
-      <p class="description" id="gameDesc">
-        Official direct download page. Tap the button below to download the latest installation package directly to your device.
-      </p>
+    <!-- Direct APK Link -->
+    <a href="./silly-hearts.apk" download="Silly-Hearts.apk" class="download-btn" id="downloadBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Download Game (APK)</span>
+    </a>
 
-      <div class="specs-grid">
-        <div class="spec-card">
-          <div class="spec-label">Version</div>
-          <div class="spec-value" id="specVersion">v1.0.0</div>
-        </div>
-        <div class="spec-card">
-          <div class="spec-label">File Size</div>
-          <div class="spec-value" id="specSize">-- MB</div>
-        </div>
-        <div class="spec-card">
-          <div class="spec-label">Platform</div>
-          <div class="spec-value" id="specPlatform">Android / PC</div>
-        </div>
+    <div class="download-hint" id="downloadHint">Safe &amp; direct download • Android</div>
+
+    <div class="note-box">
+      <div class="note-title">✨ A Little Note</div>
+      <div class="note-text">
+        Every tap in this game has a piece of my heart in it. Play it whenever you miss me or need a quick smile!
       </div>
+    </div>
 
-      <a href="#" id="downloadBtn" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span id="btnText">Download Now</span>
-      </a>
-
-      <div class="status-note" id="statusNote">Direct &amp; safe download</div>
-
-      <div class="install-guide">
-        <h2>Quick Installation</h2>
-        <ul class="steps">
-          <li>
-            <span class="step-num">1</span>
-            <span>Tap <strong>Download Now</strong> to save the installer file to your device.</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>Open the downloaded file from your browser downloads or file manager.</span>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <span>If prompted, allow installation from this source and launch the game.</span>
-          </li>
-        </ul>
+    <div class="install-steps">
+      <h2>How to Install on Android</h2>
+      <div class="step">
+        <span class="step-badge">1</span>
+        <span>Tap <strong>Download Game (APK)</strong> above and wait for the file to finish downloading.</span>
+      </div>
+      <div class="step">
+        <span class="step-badge">2</span>
+        <span>Open the file from your notification bar or <strong>Downloads</strong> folder.</span>
+      </div>
+      <div class="step">
+        <span class="step-badge">3</span>
+        <span>If Android asks, tap <strong>Settings → Allow from this source</strong>, then hit <strong>Install</strong>.</span>
       </div>
     </div>
   </main>
 
-  <footer id="footerText">© 2026 All Rights Reserved</footer>
+  <footer>Made with ♥ for you</footer>
 
   <script>
-    // ==========================================
-    // CONFIGURE YOUR GAME DETAILS & LINK HERE
-    // ==========================================
-    const GAME_CONFIG = {
-      title: "Game Title",
-      iconLetter: "G",
-      developer: "Quarslash",
-      genre: "Game",
-      description: "Official direct download page. Tap the button below to download the latest installation package directly to your device.",
-      version: "v1.0.0",
-      size: "45 MB",
-      platform: "Android APK",
-      downloadUrl: "", // <-- Paste your download link here later
-      footer: "Powered by Quarslash"
-    };
+    // Floating hearts generator
+    const canvas = document.getElementById("heartsCanvas");
+    const heartSymbols = ["♥", "💖", "💕", "✨"];
 
-    // Apply config to UI
-    document.title = `${GAME_CONFIG.title} — Download`;
-    document.getElementById("gameTitle").textContent = GAME_CONFIG.title;
-    document.getElementById("gameIcon").textContent = GAME_CONFIG.iconLetter;
-    document.getElementById("gameDev").textContent = GAME_CONFIG.developer;
-    document.getElementById("gameGenre").textContent = GAME_CONFIG.genre;
-    document.getElementById("gameDesc").textContent = GAME_CONFIG.description;
-    document.getElementById("specVersion").textContent = GAME_CONFIG.version;
-    document.getElementById("specSize").textContent = GAME_CONFIG.size;
-    document.getElementById("specPlatform").textContent = GAME_CONFIG.platform;
-    document.getElementById("footerText").textContent = GAME_CONFIG.footer;
+    function spawnHeart() {
+      const el = document.createElement("span");
+      el.className = "floating-heart";
+      el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (14 + Math.random() * 16) + "px";
+      const duration = 7 + Math.random() * 7;
+      el.style.animationDuration = duration + "s";
+      canvas.appendChild(el);
 
-    const downloadBtn = document.getElementById("downloadBtn");
-    const statusNote = document.getElementById("statusNote");
-
-    if (GAME_CONFIG.downloadUrl) {
-      downloadBtn.href = GAME_CONFIG.downloadUrl;
-      downloadBtn.setAttribute("download", "");
-    } else {
-      downloadBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        statusNote.style.color = "#f59e0b";
-        statusNote.textContent = "Download link coming soon — paste your URL into GAME_CONFIG.downloadUrl.";
-      });
+      setTimeout(() => el.remove(), duration * 1000);
     }
+
+    for (let i = 0; i < 10; i++) {
+      setTimeout(spawnHeart, i * 600);
+    }
+    setInterval(spawnHeart, 900);
+
+    // Friendly feedback on tap
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const hint = document.getElementById("downloadHint");
+      hint.textContent = "♥ Downloading Silly-Hearts.apk... Check your notifications!";
+    });
   </script>
 </body>
 </html>
